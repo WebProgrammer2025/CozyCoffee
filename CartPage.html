@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <title>Checkout - Cozy Coffee</title>
+        <link rel="stylesheet" href="styles.css">
+    </head>
+    <body class="checkout-page">
+        <section>
+            <div class="special">
+                <h2>Your <span>Cozy Coffee</span> Cart</h2>
+                <ul id="checkoutList"></ul>
+                <h3>Total: SR <span id="totalPrice">0.00</span></h3>
+                
+                <a href="MenuPage.html">Back to Menu</a>
+                <a href="HomePage.html">Home Page</a>
+            </div>
+        </section>
+        <script>
+            // Get the list and total elements
+            var list = document.getElementById("checkoutList");
+            var totalElement = document.getElementById("totalPrice");
+            
+            var total = 0; // start at 0
+            
+            // Get the items from the URL
+            var itemsString = window.location.search.split("items=")[1];
+            
+            if (itemsString) {
+                // Decode the URL (replace %20 with spaces)
+                itemsString = decodeURIComponent(itemsString);
+                
+                // Split items by "|"
+                var items = itemsString.split("|");
+                
+                // Loop through items
+                for (var i = 0; i < items.length; i++) {
+                    // Add item to list
+                    var li = document.createElement("li");
+                    li.textContent = items[i];
+                    list.appendChild(li);
+                    
+                    // Add item's price to total
+                    var price = parseFloat(items[i].split("SR ")[1]);
+                    total += price;
+                }
+            }
+            
+            // Show the total
+            totalElement.textContent = total.toFixed(2);
+        </script>
+    </body>
+</html>

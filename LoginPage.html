@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <title>Login - Cozy Coffee</title>
+        <link rel="stylesheet" href="styles.css" />
+    </head>
+    <body class="login-page">
+        <section>
+            <div class="special">
+                <h2>Login to <span>Cozy Coffee</span></h2>
+                <form id="loginForm" name="form">
+                    <label for="email">Email:</label>
+                    <input type="email" id="email" name="email" required />
+                    <label for="password">Password:</label>
+                    <input type="password" id="password" name="password" required />
+                    
+                    <button type="submit">Login</button>
+                </form>
+                <a href="HomePage.html">Home Page</a>
+            </div>
+        </section>
+        <script>
+            var forms = document.getElementById("loginForm");
+            forms.addEventListener("submit", function() {
+                var email = document.form.elements[0].value;
+                var password = document.form.elements[1].value;
+                
+                if (email === "" || password === "") {
+                    alert("Please fill in both fields.");
+                }
+                else if (email === "user@cozycoffee.com" && password === "12345") {
+                    alert("Welcome back to Cozy Coffee!");
+                } 
+                else {
+                    alert("Incorrect email or password. Try again!");
+                }
+            });
+        </script>
+    </body>
+</html>
